@@ -1,0 +1,18 @@
+{
+    "type": "process",
+    "name": "NanoVNA case PLA 0.20 @BBL A1",
+    "inherits": "0.20mm Standard @BBL A1",
+    "from": "User",
+    "instantiation": "true",
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "20%",
+    "sparse_infill_pattern": "gyroid",
+    "outer_wall_speed": ["120"],
+    "brim_type": "no_brim",
+    "enable_support": "0",
+    "enable_prime_tower": "0",
+    "seam_position": "aligned",
+    "compatible_printers": ["Bambu Lab A1 0.4 nozzle"]
+}
