@@ -10,7 +10,7 @@
 
 Delete the lines that do not apply.
 
-- [ ] The five collision checks give the expected results
+- [ ] The eight collision checks give the expected results
 - [ ] Changed parts print without supports, and the files in `print/` are updated
 - [ ] The README and pictures are still correct
 - [ ] I added a line to `CHANGELOG.md`

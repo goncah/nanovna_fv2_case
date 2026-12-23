@@ -15,10 +15,10 @@ By taking part you agree to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 1. Fork the repository and create a branch.
 2. Edit `nanovna_fv2_case.scad`. Use the parameters at the top where you can, rather than new numbers further down.
-3. Run the five collision checks. The README explains [how to read the results](README.md#check-your-changes).
+3. Run the eight collision checks. The README explains [how to read the results](README.md#check-your-changes).
 
    ```bash
-   for n in 1 2 3 4 5; do
+   for n in 1 2 3 4 5 6 7 8; do
      echo "== check $n"
      openscad -D 'PART="check"' -D CHECK=$n -o check.stl nanovna_fv2_case.scad
    done

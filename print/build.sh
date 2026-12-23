@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuild print/stl/*.stl and the Bambu Studio project from nanovna_fv2_case.scad
-#   Plate 1  fit gauges (print first: they check the fit on your VNA)
+#   Plate 1  fit gauges and UHF panels (print first: they check the fit)
 #   Plate 2  bezel
 #   Plate 3  tray with handles
 # Extra arguments go to OpenSCAD:  print/build.sh -D 'LABEL="N0CALL"'
@@ -22,7 +22,7 @@ else bambu=(flatpak run --filesystem="$here" com.bambulab.BambuStudio); fi
 echo "== STL export"
 stl="$here/stl"; mkdir -p "$stl"
 pids=()
-for p in gauge_end gauge_front bezel tray; do
+for p in gauge_end gauge_front gauge_stylus uhf_panel_round uhf_panel_d bezel tray; do
     openscad -q -o "$stl/$p.stl" "$@" -D "PART=\"$p\"" "$scad" & pids+=($!)
 done
 for i in "${pids[@]}"; do wait "$i"; done
@@ -37,12 +37,18 @@ echo "== Project"
 python3 - "$stl" > "$work/plates.json" <<'PY'
 import json, sys
 stl = sys.argv[1]
+def part(p):
+    d = {"path": f"{stl}/{p}.stl", "count": 1, "filaments": [1]}
+    if p.startswith("uhf_panel"):       # solid: they carry the cable loads
+        d["print_params"] = {"sparse_infill_density": "100%", "sparse_infill_pattern": "zig-zag"}
+    return d
 def plate(name, *parts):
     return {"plate_name": name, "need_arrange": True,
             "plate_params": {"curr_bed_type": "Textured PEI Plate"},
-            "objects": [{"path": f"{stl}/{p}.stl", "count": 1, "filaments": [1]} for p in parts]}
+            "objects": [part(p) for p in parts]}
 json.dump({"plates": [
-    plate("1 Fit gauges - print first", "gauge_end", "gauge_front"),
+    plate("1 Gauges and UHF panels - print first",
+          "gauge_end", "gauge_front", "gauge_stylus", "uhf_panel_round", "uhf_panel_d"),
     plate("2 Bezel", "bezel"),
     plate("3 Tray", "tray"),
 ]}, sys.stdout)

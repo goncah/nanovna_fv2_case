@@ -10,6 +10,7 @@ title: "Fit: "
 **Your VNA**
 - Size measured with callipers (width × length × thickness, mm):
 - Model and revision, if you know them:
+- UHF sockets used, and which panel fits them (D or round):
 
 **What is off, and by how much?**
 <!-- For example: the USB-C opening should move 1 mm to the left -->
