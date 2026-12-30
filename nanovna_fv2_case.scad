@@ -18,8 +18,10 @@ HANDLES = "both"; // [both, left, right, none]
 STYLUS = "right"; // [right, left, none]
 // Connector chamber with UHF sockets, or a case that ends at the SMA ports
 HEADER = "uhf"; // [uhf, none]
-// Engraved below the display: your callsign, for example
+// Engraved below the display
 LABEL = "NanoVNA-F V2";
+// Engraved above the display: your callsign
+CALLSIGN = "CT7BUW";
 // Draw the VNA in the assembly views
 SHOW_VNA = true;
 // Collision check to run with PART = "check" (see the README)
@@ -395,6 +397,7 @@ module labels2d() {
     size = UHF ? 5.5 : 4;
     translate([-21.5, y]) text("PORT 2", size=size, font=FONT, halign="center", valign="center");
     translate([ 21.5, y]) text("PORT 1", size=size, font=FONT, halign="center", valign="center");
+    translate([0, UHF ? 82 : y]) text(CALLSIGN, size=UHF ? 8 : 3.4, font=FONT, halign="center", valign="center");
     translate([0, -55.5]) text(LABEL, size=5, font=FONT, halign="center", valign="center");
     translate([0, -63.8]) icon_row();
 }

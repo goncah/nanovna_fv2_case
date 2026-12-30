@@ -3,7 +3,7 @@
 #   Plate 1  fit gauges and UHF panels (print first: they check the fit)
 #   Plate 2  bezel
 #   Plate 3  tray with handles
-# Extra arguments go to OpenSCAD:  print/build.sh -D 'LABEL="N0CALL"'
+# Extra arguments go to OpenSCAD:  print/build.sh -D 'CALLSIGN="N0CALL"'
 # Needs openscad, python3 and Bambu Studio (flatpak, started once).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)

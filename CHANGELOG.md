@@ -4,6 +4,10 @@ Notable changes to this project are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Added
+
+- The callsign CT7BUW, engraved above the display. `CALLSIGN` changes it. Only the bezel changed.
+
 ## [1.0.0] - 2026-12-23
 
 ### Added

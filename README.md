@@ -162,7 +162,8 @@ Open [`nanovna_fv2_case.scad`](nanovna_fv2_case.scad) in OpenSCAD. These are the
 
 | Parameter | Default | What it does |
 |---|---|---|
-| `LABEL` | `"NanoVNA-F V2"` | Text below the display, such as your callsign |
+| `CALLSIGN` | `"CT7BUW"` | Text above the display: put your own callsign here |
+| `LABEL` | `"NanoVNA-F V2"` | Text below the display |
 | `HEADER` | `"uhf"` | `"none"` makes the short case, with the SMA ports exposed and four screws |
 | `HANDLES` | `"both"` | `"left"`, `"right"` or `"none"` |
 | `STYLUS` | `"right"` | Handle that stores the stylus: `"right"`, `"left"` or `"none"` |
@@ -184,13 +185,13 @@ You need [OpenSCAD](https://openscad.org) (tested with 2021.01) and the Liberati
 
 ```bash
 # Export one part
-openscad -D 'PART="bezel"' -D 'LABEL="N0CALL"' -o bezel.stl nanovna_fv2_case.scad
+openscad -D 'PART="bezel"' -D 'CALLSIGN="N0CALL"' -o bezel.stl nanovna_fv2_case.scad
 
 # Rebuild all STLs and the Bambu Studio project (needs Bambu Studio and Python 3)
 print/build.sh
 
 # The same, with your own parameters
-print/build.sh -D 'LABEL="N0CALL"' -D 'HANDLES="right"'
+print/build.sh -D 'CALLSIGN="N0CALL"' -D 'HANDLES="right"'
 
 # Redraw the pictures in this README (needs ImageMagick 7)
 docs/render.sh
